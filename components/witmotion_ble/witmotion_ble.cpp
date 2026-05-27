@@ -91,8 +91,15 @@ void WitmotionBLESensor::gattc_event_handler(esp_gattc_cb_event_t event,
 }
 
 void WitmotionBLESensor::parse_packet_(const uint8_t *data, uint16_t len) {
-  if (len < 20 || data[0] != 0x55 || data[1] != 0x61)
+  ESP_LOG_BUFFER_HEX_LEVEL(TAG, data, len, ESP_LOG_VERBOSE);
+  if (len < 20 ) {
+    ESP_LOGW(TAG, "Invalid data length=%u", len);
     return;
+  }
+  if (data[0] != 0x55 || data[1] != 0x61) {
+    ESP_LOGW(TAG, "Invalid data header data[0]=%u data[1]=%u", data[0], data[1]);
+    return;
+  }
 
   auto i16 = [&](int offset) -> int16_t {
     return (int16_t)(data[offset] | (data[offset + 1] << 8));
