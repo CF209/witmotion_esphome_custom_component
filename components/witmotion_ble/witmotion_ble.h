@@ -3,8 +3,11 @@
 #ifdef USE_ESP32
 
 #include "esphome/components/ble_client/ble_client.h"
+#include "esphome/components/esp32_ble_tracker/esp32_ble_tracker.h"
 #include "esphome/components/sensor/sensor.h"
 #include "esphome/core/component.h"
+
+namespace espbt = esphome::esp32_ble_tracker;
 
 namespace esphome {
 namespace witmotion_ble {

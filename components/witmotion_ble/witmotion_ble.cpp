@@ -20,7 +20,7 @@ static const uint8_t CHAR_UUID_BYTES[16] = {
 
 void WitmotionBLESensor::dump_config() {
   ESP_LOGCONFIG(TAG, "WitMotion BLE Sensor:");
-  ESP_LOGCONFIG(TAG, "  MAC Address: %s", this->parent_->address_str().c_str());
+  ESP_LOGCONFIG(TAG, "  MAC Address: %s", this->parent_->address_str());
   LOG_SENSOR("  ", "Accel X", this->accel_x_);
   LOG_SENSOR("  ", "Accel Y", this->accel_y_);
   LOG_SENSOR("  ", "Accel Z", this->accel_z_);
@@ -39,7 +39,6 @@ void WitmotionBLESensor::gattc_event_handler(esp_gattc_cb_event_t event,
     case ESP_GATTC_OPEN_EVT:
       if (param->open.status == ESP_GATT_OK) {
         ESP_LOGI(TAG, "Connected to WitMotion sensor");
-        this->node_state = espbt::ClientState::ESTABLISHED;
       } else {
         ESP_LOGW(TAG, "Connection failed, status=%d", param->open.status);
       }
@@ -70,6 +69,7 @@ void WitmotionBLESensor::gattc_event_handler(esp_gattc_cb_event_t event,
                  param->reg_for_notify.status);
       } else {
         ESP_LOGD(TAG, "Notifications enabled");
+        this->node_state = espbt::ClientState::ESTABLISHED;
       }
       break;
 
