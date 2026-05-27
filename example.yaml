@@ -1,5 +1,5 @@
 external_components:
-  - source: github://your-username/witmotion_esphome_custom_component
+  - source: github://CF209/witmotion_esphome_custom_component
     components: [witmotion_ble]
 
 esphome:

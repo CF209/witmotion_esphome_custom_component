@@ -22,11 +22,11 @@ Scaling assumes default sensor ranges: ±16g acceleration, ±2000°/s gyroscope.
 
 ## Usage
 
-Add the external component and a `ble_client` entry to your ESPHome yaml:
+Add the external component and a `ble_client` entry to your ESPHome yaml. Update `mac_address` with the MAC address of your WT9011DCL sensor. This can be found using the WitMotion app or any other BLE scanner.
 
 ```yaml
 external_components:
-  - source: github://your-username/witmotion_esphome_custom_component
+  - source: github://CF209/witmotion_esphome_custom_component
     components: [witmotion_ble]
 
 ble_client:
@@ -36,6 +36,8 @@ ble_client:
 sensor:
   - platform: witmotion_ble
     ble_client_id: witmotion_sensor
+    accel_x:
+      name: "IMU Accel X"
     roll:
       name: "IMU Roll"
     pitch:
