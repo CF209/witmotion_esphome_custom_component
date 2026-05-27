@@ -1,0 +1,50 @@
+external_components:
+  - source: github://your-username/witmotion_esphome_custom_component
+    components: [witmotion_ble]
+
+esphome:
+  name: witmotion-bridge
+  friendly_name: WitMotion Bridge
+
+esp32:
+  board: esp32-c6-devkitc-1
+  framework:
+    type: esp-idf
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    password: !secret fallback_password
+
+logger:
+api:
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+ble_client:
+  - mac_address: "C3:12:B4:2F:DB:0A"
+    id: witmotion_sensor
+
+sensor:
+  - platform: witmotion_ble
+    ble_client_id: witmotion_sensor
+    accel_x:
+      name: "IMU Accel X"
+    accel_y:
+      name: "IMU Accel Y"
+    accel_z:
+      name: "IMU Accel Z"
+    gyro_x:
+      name: "IMU Gyro X"
+    gyro_y:
+      name: "IMU Gyro Y"
+    gyro_z:
+      name: "IMU Gyro Z"
+    roll:
+      name: "IMU Roll"
+    pitch:
+      name: "IMU Pitch"
+    yaw:
+      name: "IMU Yaw"
